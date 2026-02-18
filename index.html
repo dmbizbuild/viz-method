@@ -1,357 +1,1260 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Viz Method — Vizibee</title>
-  <meta name="description" content="You lost a listing last month. You just don't know it. The Viz Method by Vizibee." />
-  <meta property="og:title" content="The Viz Method — Vizibee" />
-  <meta property="og:description" content="You lost a listing last month. You just don't know it." />
-  <meta property="og:type" content="website" />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(180deg, #FFFAF7 0%, #FFF6F0 50%, #FFFAF7 100%);
-      color: #1A1019;
-      min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    .vg {
-      background: linear-gradient(135deg, #FF5414 0%, #C42070 50%, #6612C4 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The VIZ Method — Turn Past Clients Into Your Best Lead Source</title>
+    <meta name="description" content="You lost a listing last month. You just don't know it. The VIZ Method helps producing agents capture the referrals they're already earning.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --orange: #FF5414;
+            --orange-hover: #E64A0F;
+            --purple: #6612C4;
+            --purple-dark: #5210A3;
+            --blue: #2563EB;
+            --teal: #0D9488;
+            --gold: #D97706;
+            --bg-white: #FFFFFF;
+            --bg-warm: #FFF9F7;
+            --bg-light: #FAF5FF;
+            --text-dark: #1A1A1A;
+            --text-gray: #555555;
+            --text-light: #888888;
+            --border: #E5E5E5;
+            --red: #DC2626;
+            --green: #16A34A;
+        }
 
-    /* Animations */
-    .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.7s cubic-bezier(.16,1,.3,1), transform 0.7s cubic-bezier(.16,1,.3,1); }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    /* Toggle */
-    .viz-tbtn {
-      padding: 10px 26px; border-radius: 100px; font-size: 14px; font-weight: 600;
-      font-family: 'Poppins', sans-serif; cursor: pointer; transition: all 0.2s ease; outline: none;
-    }
-    .viz-tbtn:hover { transform: translateY(-1px); }
-    .viz-tbtn.active { border: none; background: linear-gradient(135deg, #FF5414, #C42070, #6612C4); color: #FFF; }
-    .viz-tbtn.inactive { border: 1.5px solid #E8E0DC; background: #FFF; color: #8A7E85; }
+        body {
+            font-family: 'Poppins', -apple-system, sans-serif;
+            background: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
 
-    /* Steps */
-    .viz-step { transition: background 0.2s ease; border-radius: 12px; padding: 14px 16px; margin: 0 -16px; }
-    .viz-step:hover { background: rgba(0,0,0,0.018); }
+        .gradient {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
 
-    /* Cards */
-    .viz-yr { transition: all 0.25s ease; cursor: default; }
-    .viz-yr:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(102,18,196,0.08); }
-    .viz-tf-card { transition: all 0.3s ease; }
-    .viz-tf-card:hover { transform: translateY(-3px); }
-    .viz-spend-row > div { transition: all 0.2s ease; }
-    .viz-spend-row > div:hover { transform: translateY(-1px); }
-    .viz-pillar-t { transition: color 0.2s ease; cursor: default; }
-    .viz-pillar-t:hover { color: #6612C4 !important; }
+        /* Header */
+        header {
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-    /* CTA */
-    .viz-cta-btn {
-      display: inline-block; background: #FF5414; color: #FFF; padding: 16px 52px;
-      border-radius: 100px; font-size: 16px; font-weight: 700; cursor: pointer;
-      box-shadow: 0 4px 20px rgba(255,84,20,0.25); transition: all 0.2s ease; text-decoration: none;
-    }
-    .viz-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,84,20,0.3); }
+        .logo {
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: var(--purple);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
 
-    /* Responsive */
-    @media (max-width: 700px) {
-      .viz-cols { flex-direction: column !important; align-items: center !important; }
-      .viz-cols > div { max-width: 100% !important; width: 100% !important; }
-      .viz-divider { display: none !important; }
-      .viz-math { gap: 14px !important; }
-      .viz-math-n { font-size: 36px !important; }
-      .viz-stats { flex-direction: column !important; gap: 32px !important; }
-      .viz-pillars { grid-template-columns: 1fr !important; }
-      .viz-toggle-row { gap: 6px !important; }
-      .viz-toggle-row .viz-tbtn { padding: 9px 14px !important; font-size: 12px !important; }
-      .viz-yrs { grid-template-columns: 1fr 1fr !important; }
-      .viz-tf-row { flex-direction: column !important; align-items: center !important; }
-      .viz-tf-card { max-width: 340px !important; width: 100% !important; }
-      .viz-tf-arrow { display: none !important; }
-      .viz-spend-row > div { flex-direction: column !important; text-align: center !important; gap: 8px !important; }
-      .viz-spend-row > div > div:last-child { margin-left: 0 !important; }
-    }
-  </style>
+        .nav-cta {
+            background: var(--orange);
+            color: var(--bg-white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--orange-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Qualification Bar */
+        .qual-bar {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+            color: rgba(255,255,255,0.95);
+            text-align: center;
+            padding: 0.85rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 5rem 2rem 4rem;
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h2 {
+            font-size: clamp(1.4rem, 3.5vw, 2rem);
+            font-weight: 600;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+
+        .hero-body {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            line-height: 1.9;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-body strong {
+            color: var(--text-dark);
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--orange);
+            color: var(--bg-white);
+            padding: 1.1rem 2.5rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 14px rgba(255, 84, 20, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 84, 20, 0.4);
+        }
+
+        .cta-note {
+            display: block;
+            margin-top: 0.85rem;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* Side by Side Comparison */
+        .comparison {
+            padding: 5rem 2rem;
+            background: var(--bg-warm);
+        }
+
+        .comparison-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .comparison-card {
+            background: var(--bg-white);
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .comparison-card.negative {
+            border-top: 4px solid var(--red);
+        }
+
+        .comparison-card.positive {
+            border-top: 4px solid var(--green);
+        }
+
+        .comparison-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .comparison-card.negative h3 {
+            color: var(--red);
+        }
+
+        .comparison-card.positive h3 {
+            color: var(--green);
+        }
+
+        .comparison-step {
+            margin-bottom: 1.25rem;
+            padding-left: 2.25rem;
+            position: relative;
+        }
+
+        .comparison-step .emoji {
+            position: absolute;
+            left: 0;
+            top: 0.1rem;
+            font-size: 1rem;
+        }
+
+        .comparison-step strong {
+            display: block;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .comparison-step p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .comparison-result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .comparison-card.negative .comparison-result {
+            background: #FEF2F2;
+        }
+
+        .comparison-card.positive .comparison-result {
+            background: #F0FDF4;
+        }
+
+        .result-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+        }
+
+        .comparison-card.negative .result-number {
+            color: var(--red);
+        }
+
+        .comparison-card.positive .result-number {
+            color: var(--green);
+        }
+
+        .result-text {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        /* Problem Section */
+        .problem {
+            padding: 5rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .problem h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .problem p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .problem strong {
+            color: var(--text-dark);
+        }
+
+        /* Transformation */
+        .transformation {
+            padding: 4rem 2rem;
+            background: var(--bg-light);
+            text-align: center;
+        }
+
+        .transformation-inner {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .transformation h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .transformation p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            line-height: 1.8;
+        }
+
+        /* Math Section */
+        .math {
+            padding: 5rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .math h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .math-box {
+            background: linear-gradient(135deg, #FFF0EB 0%, #F3E8FF 100%);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .math-calc {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--purple);
+            margin-bottom: 0.5rem;
+        }
+
+        .math-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .math p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 0.75rem;
+        }
+
+        .math-highlight {
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        /* VIZ Method Explained */
+        .viz-method {
+            padding: 5rem 2rem;
+            background: var(--bg-warm);
+        }
+
+        .viz-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .viz-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .viz-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .viz-header p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .viz-header p strong {
+            color: var(--text-dark);
+        }
+
+        .viz-stages {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .viz-stage {
+            display: grid;
+            grid-template-columns: 72px 1fr;
+            gap: 1.5rem;
+            align-items: start;
+            padding: 2rem;
+            border-radius: 20px;
+            background: var(--bg-white);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: all 0.3s;
+        }
+
+        .viz-stage:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+
+        .viz-letter {
+            width: 72px;
+            height: 72px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.25rem;
+            font-weight: 900;
+            color: white;
+        }
+
+        .viz-stage.v .viz-letter { background: linear-gradient(135deg, var(--blue) 0%, #1D4ED8 100%); }
+        .viz-stage.i .viz-letter { background: linear-gradient(135deg, var(--teal) 0%, #0F766E 100%); }
+        .viz-stage.z .viz-letter { background: linear-gradient(135deg, var(--gold) 0%, #B45309 100%); }
+
+        .viz-content h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            color: var(--text-dark);
+        }
+
+        .viz-content h3 span {
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+
+        .viz-content .tagline {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .viz-stage.v .tagline { color: var(--blue); }
+        .viz-stage.i .tagline { color: var(--teal); }
+        .viz-stage.z .tagline { color: var(--gold); }
+
+        .viz-content p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .viz-sequence {
+            margin-top: 2.5rem;
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .viz-sequence p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .viz-sequence strong {
+            color: white;
+        }
+
+        /* Compounds */
+        .compounds {
+            padding: 5rem 2rem;
+            background: var(--bg-white);
+        }
+
+        .compounds-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .compounds h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .compounds > p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .compound-table {
+            background: var(--bg-white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+
+        .compound-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .compound-row:last-child {
+            border-bottom: none;
+        }
+
+        .compound-row.header {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+            color: white;
+            font-weight: 600;
+        }
+
+        .compound-cell {
+            padding: 1.1rem 1.25rem;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        .compound-row.header .compound-cell {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .compound-cell.year {
+            font-weight: 700;
+            color: var(--purple);
+            text-align: left;
+        }
+
+        .compound-cell.highlight {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        /* What's Included */
+        .whats-included {
+            padding: 5rem 2rem;
+            background: var(--bg-light);
+        }
+
+        .included-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .included-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .included-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .included-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .included-item {
+            background: var(--bg-white);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: all 0.3s;
+        }
+
+        .included-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(102, 18, 196, 0.1);
+        }
+
+        .included-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #FFF0EB 0%, #F3E8FF 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1.25rem;
+        }
+
+        .included-item h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .included-item p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .included-note {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-size: 1.05rem;
+            color: var(--text-gray);
+        }
+
+        .included-note strong {
+            color: var(--text-dark);
+        }
+
+        /* Pricing */
+        .pricing {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+        }
+
+        .pricing-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .pricing-header h2 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--bg-white);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            box-shadow: 0 0 0 3px var(--orange), 0 12px 40px rgba(0,0,0,0.2);
+        }
+
+        .pricing-card.featured::before {
+            content: "Most Popular";
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--orange);
+            color: white;
+            padding: 0.4rem 1.25rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .pricing-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #FFF0EB 0%, #F3E8FF 100%);
+            color: var(--purple);
+            padding: 0.4rem 0.85rem;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-desc {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pricing-list {
+            list-style: none;
+            margin-bottom: 1.75rem;
+        }
+
+        .pricing-list li {
+            padding: 0.45rem 0;
+            padding-left: 1.6rem;
+            position: relative;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .pricing-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        .pricing-best {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-cta {
+            display: block;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background: var(--bg-white);
+            color: var(--purple);
+            border: 2px solid var(--purple);
+        }
+
+        .pricing-cta:hover {
+            background: var(--purple);
+            color: white;
+        }
+
+        .pricing-card.featured .pricing-cta {
+            background: var(--orange);
+            color: white;
+            border: none;
+        }
+
+        .pricing-card.featured .pricing-cta:hover {
+            background: var(--orange-hover);
+        }
+
+        .pricing-zone {
+            text-align: center;
+            margin-top: 2.5rem;
+            color: rgba(255,255,255,0.9);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Stats */
+        .stats {
+            padding: 4rem 2rem;
+            background: var(--bg-warm);
+        }
+
+        .stats-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-text {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 6rem 2rem;
+            text-align: center;
+            background: var(--bg-white);
+        }
+
+        .final-cta h2 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.25rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-cta p {
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            line-height: 1.7;
+            margin-bottom: 0.5rem;
+            max-width: 550px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-cta .zone-note {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: rgba(255,255,255,0.6);
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        footer .logo {
+            color: white;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--orange);
+            text-decoration: none;
+        }
+
+        /* Mobile */
+        @media (max-width: 900px) {
+            .comparison-inner,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .included-grid,
+            .stats-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .viz-stage {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .viz-letter {
+                margin: 0 auto;
+            }
+
+            .compound-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .compound-row.header .compound-cell:nth-child(3),
+            .compound-row.header .compound-cell:nth-child(4),
+            .compound-row:not(.header) .compound-cell:nth-child(3),
+            .compound-row:not(.header) .compound-cell:nth-child(4) {
+                display: none;
+            }
+
+            .pricing-card.featured {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.2rem;
+            }
+
+            header {
+                padding: 1rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- ── Hero ── -->
-  <section style="text-align:center; padding:80px 24px 20px; max-width:760px; margin:0 auto;" class="reveal">
-    <p style="font-size:13px; font-weight:800; color:#6612C4; text-transform:uppercase; letter-spacing:3.5px; margin-bottom:28px;">The Viz Method</p>
-    <h1 class="vg" style="font-size:clamp(34px,7vw,62px); font-weight:900; line-height:1.06; letter-spacing:-0.035em; margin-bottom:20px;">You lost a listing last month.</h1>
-    <p style="font-size:clamp(18px,3vw,24px); font-weight:700; color:#1A1019; line-height:1.4; letter-spacing:-0.01em;">You just don't know it.</p>
-  </section>
+    <div class="qual-bar">
+        For producing agents closing 15+ deals a year who are tired of competing for business they've already earned.
+    </div>
 
-  <!-- ── Accent ── -->
-  <div style="display:flex; justify-content:center; padding:36px 0 44px;" class="reveal">
-    <div style="width:56px; height:3px; border-radius:2px; background:linear-gradient(135deg,#FF5414,#C42070,#6612C4); opacity:0.45;"></div>
-  </div>
+    <header>
+        <a href="#" class="logo">Vizibee</a>
+        <a href="#pricing" class="nav-cta">See If Your Zone Is Open</a>
+    </header>
 
-  <!-- ── Toggle ── -->
-  <div class="viz-toggle-row reveal" style="display:flex; justify-content:center; gap:8px; padding:0 24px 48px;">
-    <button class="viz-tbtn active" data-view="both">Side by Side</button>
-    <button class="viz-tbtn inactive" data-view="without">Without a System</button>
-    <button class="viz-tbtn inactive" data-view="with">The Viz Method</button>
-  </div>
+    <section class="hero">
+        <h1><span class="gradient">You lost a listing last month.</span></h1>
+        <h2>You just don't know it.</h2>
+        <p class="hero-body">
+            Your past clients love you. But when someone asked them for a good agent—<br>
+            they had nothing impressive to send.<br>
+            So the referral died in a text thread.<br>
+            And that listing went to someone who closes <strong>half the deals you do.</strong>
+        </p>
+        <a href="#pricing" class="cta-btn">See If Your Zone Is Open</a>
+        <span class="cta-note">One agent per zone. If yours is open, it won't be for long.</span>
+    </section>
 
-  <!-- ── Before / After ── -->
-  <section style="max-width:880px; margin:0 auto; padding:0 24px 80px;" class="reveal">
-    <div class="viz-cols" style="display:flex; gap:48px; justify-content:center;">
+    <section class="comparison">
+        <div class="comparison-inner">
+            <div class="comparison-card negative">
+                <h3>❌ Without a System</h3>
+                
+                <div class="comparison-step">
+                    <span class="emoji">💬</span>
+                    <strong>Someone asks for an agent.</strong>
+                    <p>Your past client wants to refer you.</p>
+                </div>
+                
+                <div class="comparison-step">
+                    <span class="emoji">🤔</span>
+                    <strong>What do they send?</strong>
+                    <p>Your phone number. Maybe a screenshot of your Instagram.</p>
+                </div>
+                
+                <div class="comparison-step">
+                    <span class="emoji">📱</span>
+                    <strong>The prospect Googles you.</strong>
+                    <p>Sparse feed. A couple of old reviews. Nothing that builds trust.</p>
+                </div>
+                
+                <div class="comparison-step">
+                    <span class="emoji">🔍</span>
+                    <strong>They call the agent who showed up more.</strong>
+                    <p>Not the better agent. The more visible one.</p>
+                </div>
+                
+                <div class="comparison-step">
+                    <span class="emoji">💸</span>
+                    <strong>You lose a $10K+ commission.</strong>
+                    <p>To someone you're objectively better than. And you never even knew it was yours to lose.</p>
+                </div>
+                
+                <div class="comparison-result">
+                    <div class="result-number">−$40K to $50K per year</div>
+                    <div class="result-text">Gone. Every year. To agents who aren't better—just easier to refer.</div>
+                </div>
+            </div>
 
-      <!-- WITHOUT -->
-      <div id="col-without" style="flex:1; max-width:400px;">
-        <div style="border-bottom:2px solid rgba(255,84,20,0.13); padding-bottom:12px; margin-bottom:28px;">
-          <span style="font-size:12px; font-weight:800; color:#FF5414; text-transform:uppercase; letter-spacing:2.5px;">Without a system</span>
+            <div class="comparison-card positive">
+                <h3>✓ With the VIZ Method</h3>
+                
+                <div class="comparison-step">
+                    <span class="emoji">💬</span>
+                    <strong>Someone asks for an agent.</strong>
+                    <p>Your past client pulls up your link.</p>
+                </div>
+                
+                <div class="comparison-step">
+                    <span class="emoji">😏</span>
+                    <strong>One tap. Already loaded.</strong>
+                    <p>Video intro. Reviews. Proof. Booking link.</p>
+                </div>
+                
+                <div class="comparison-step">
+                    <span class="emoji">🔗</span>
+                    <strong>They text your Referral Page.</strong>
+                    <p>In ten seconds. Done.</p>
+                </div>
+                
+                <div class="comparison-step">
+                    <span class="emoji">🎬</span>
+                    <strong>The prospect watches your intro video.</strong>
+                    <p>Already sold before they pick up the phone.</p>
+                </div>
+                
+                <div class="comparison-step">
+                    <span class="emoji">🤝</span>
+                    <strong>You close without chasing.</strong>
+                    <p>No pitch. No audition. Just a conversation they were already sold on.</p>
+                </div>
+                
+                <div class="comparison-result">
+                    <div class="result-number">+4 to 5 extra closings per year</div>
+                    <div class="result-text">From people who already trust you. Zero ad spend. Zero referral fees.</div>
+                </div>
+            </div>
         </div>
-        <div class="viz-step"><div style="display:flex; align-items:flex-start; gap:12px;"><span style="font-size:20px; line-height:1.4; flex-shrink:0;">💬</span><div><p style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:2px; line-height:1.4;">Someone asks for an agent.</p><p style="font-size:13px; color:#A89A95; line-height:1.5;">Your past client hears it.</p></div></div></div>
-        <div class="viz-step"><div style="display:flex; align-items:flex-start; gap:12px;"><span style="font-size:20px; line-height:1.4; flex-shrink:0;">🤔</span><div><p style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:2px; line-height:1.4;">They want to refer you.</p><p style="font-size:13px; color:#A89A95; line-height:1.5;">But what do they send? A Canva flyer?</p></div></div></div>
-        <div class="viz-step"><div style="display:flex; align-items:flex-start; gap:12px;"><span style="font-size:20px; line-height:1.4; flex-shrink:0;">📱</span><div><p style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:2px; line-height:1.4;">They text your phone number.</p><p style="font-size:13px; color:#A89A95; line-height:1.5;">No link. No proof. No video.</p></div></div></div>
-        <div class="viz-step"><div style="display:flex; align-items:flex-start; gap:12px;"><span style="font-size:20px; line-height:1.4; flex-shrink:0;">🔍</span><div><p style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:2px; line-height:1.4;">The prospect Googles you.</p><p style="font-size:13px; color:#A89A95; line-height:1.5;">Finds a generic feed. Picks someone else.</p></div></div></div>
-        <div class="viz-step"><div style="display:flex; align-items:flex-start; gap:12px;"><span style="font-size:20px; line-height:1.4; flex-shrink:0;">💸</span><div><p style="font-size:15px; font-weight:700; color:#FF5414; margin-bottom:2px; line-height:1.4;">You lose a $10K+ commission.</p><p style="font-size:13px; color:#D4503A; line-height:1.5; font-weight:500;">And you never even knew about it.</p></div></div></div>
-        <div style="margin-top:28px; border-top:1px solid rgba(255,84,20,0.13); padding-top:24px;">
-          <p style="font-size:28px; font-weight:900; color:#FF5414; margin-bottom:6px; letter-spacing:-0.02em;">−$40K to $50K/yr</p>
-          <p style="font-size:13px; color:#D4503A; font-weight:500; line-height:1.5;">Gone. Every year. To agents who aren't better — just easier to refer.</p>
+    </section>
+
+    <section class="problem">
+        <h2>You're paying to compete for business you already earned.</h2>
+        <p>Zillow, Realtor.com, third-party lead gen—they don't just cost a monthly fee. They take 25–40% of every commission on deals they "bring" you. Strangers who don't trust you yet, handed to you at a steep discount.</p>
+        <p>Meanwhile, the 25 families you closed last year—who love you, trust you, and would happily refer you—are sending nothing.</p>
+        <p>Not because they don't want to. <strong>Because referring you is inconvenient and there's nothing impressive to send.</strong></p>
+    </section>
+
+    <section class="transformation">
+        <div class="transformation-inner">
+            <h2><span class="gradient">You're a great agent.</span> We make sure you look like one.</h2>
+            <p>Right now, your online presence doesn't match your reputation. The VIZ Method fixes that—so when someone lands on your page after a referral, they feel like they already know you, already trust you, and already want to hire you.</p>
         </div>
-      </div>
+    </section>
 
-      <!-- DIVIDER -->
-      <div id="col-divider" class="viz-divider" style="width:1px; background:linear-gradient(to bottom, transparent, #E8E0DC, transparent); flex-shrink:0;"></div>
-
-      <!-- WITH -->
-      <div id="col-with" style="flex:1; max-width:400px;">
-        <div style="border-bottom:2px solid rgba(102,18,196,0.13); padding-bottom:12px; margin-bottom:28px;">
-          <span style="font-size:12px; font-weight:800; color:#6612C4; text-transform:uppercase; letter-spacing:2.5px;">With the Viz Method</span>
+    <section class="math">
+        <h2>The referrals are already there. You just need a system to capture them.</h2>
+        <div class="math-box">
+            <div class="math-calc">25 deals × 88% would refer you = 22 families ready to send business</div>
+            <div class="math-label">Based on NAR research on client satisfaction and referral intent</div>
         </div>
-        <div class="viz-step"><div style="display:flex; align-items:flex-start; gap:12px;"><span style="font-size:20px; line-height:1.4; flex-shrink:0;">💬</span><div><p style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:2px; line-height:1.4;">Someone asks for an agent.</p><p style="font-size:13px; color:#A89A95; line-height:1.5;">Your past client hears it.</p></div></div></div>
-        <div class="viz-step"><div style="display:flex; align-items:flex-start; gap:12px;"><span style="font-size:20px; line-height:1.4; flex-shrink:0;">😏</span><div><p style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:2px; line-height:1.4;">They pull up your link.</p><p style="font-size:13px; color:#A89A95; line-height:1.5;">One tap. Already loaded.</p></div></div></div>
-        <div class="viz-step"><div style="display:flex; align-items:flex-start; gap:12px;"><span style="font-size:20px; line-height:1.4; flex-shrink:0;">🔗</span><div><p style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:2px; line-height:1.4;">They text your Referral Page.</p><p style="font-size:13px; color:#A89A95; line-height:1.5;">Video. Reviews. Proof. Booking.</p></div></div></div>
-        <div class="viz-step"><div style="display:flex; align-items:flex-start; gap:12px;"><span style="font-size:20px; line-height:1.4; flex-shrink:0;">🎬</span><div><p style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:2px; line-height:1.4;">The prospect watches your intro.</p><p style="font-size:13px; color:#A89A95; line-height:1.5;">Already sold before they call.</p></div></div></div>
-        <div class="viz-step"><div style="display:flex; align-items:flex-start; gap:12px;"><span style="font-size:20px; line-height:1.4; flex-shrink:0;">🤝</span><div><p style="font-size:15px; font-weight:700; color:#6612C4; margin-bottom:2px; line-height:1.4;">You close without chasing.</p><p style="font-size:13px; color:#8B4FC7; line-height:1.5; font-weight:500;">No pitch. No audition. Just a conversation.</p></div></div></div>
-        <div style="margin-top:28px; border-top:1px solid rgba(102,18,196,0.13); padding-top:24px;">
-          <p class="vg" style="font-size:28px; font-weight:900; margin-bottom:6px; letter-spacing:-0.02em;">+4 to 5 extra closings/yr</p>
-          <p style="font-size:13px; color:#8B4FC7; font-weight:500; line-height:1.5;">From people who already trust you. Zero ad spend.</p>
+        <p>Most of those 22 never follow through. Not because they don't want to. Because there's nothing worth sending.</p>
+        <p><span class="gradient math-highlight">The VIZ Method gives them something worth sending.</span></p>
+    </section>
+
+    <section class="viz-method">
+        <div class="viz-inner">
+            <div class="viz-header">
+                <h2>Three stages. One system. <span class="gradient">Installed in 21 days.</span></h2>
+                <p>Most marketing services fix one problem and ignore the other two. A social media manager makes you look active. A CRM reminds you to call people. A website gives you a URL. None of them talk to each other.</p>
+                <p style="margin-top: 1rem;"><strong>The VIZ Method is the only system that runs all three stages in sequence—because each one builds on the last.</strong></p>
+            </div>
+
+            <div class="viz-stages">
+                <div class="viz-stage v">
+                    <div class="viz-letter">V</div>
+                    <div class="viz-content">
+                        <h3>Visibility <span>— We define who you are.</span></h3>
+                        <p class="tagline">Before anything else, we lock in your positioning, your voice, and your proof.</p>
+                        <p>Your intro video. Your brand kit. Your Google presence. Your profile foundation. When someone finds you—through a referral, a search, or a cold scroll—what they see tells the whole story before you say a word.</p>
+                    </div>
+                </div>
+
+                <div class="viz-stage i">
+                    <div class="viz-letter">I</div>
+                    <div class="viz-content">
+                        <h3>Ignite <span>— We reactivate your sphere.</span></h3>
+                        <p class="tagline">Your past clients haven't forgotten you. They just haven't heard from you in months.</p>
+                        <p>We build your Top 100 activation map, run a weekly drop system with real personal content—not "just listed," not "market update"—and create physical touchpoints: pop-bys, client events, and print pieces your competitors cannot replicate with a posting service. Your sphere comes back to life. And it stays warm.</p>
+                    </div>
+                </div>
+
+                <div class="viz-stage z">
+                    <div class="viz-letter">Z</div>
+                    <div class="viz-content">
+                        <h3>Zone <span>— We make you effortless to refer.</span></h3>
+                        <p class="tagline">One link. Your past clients text it in ten seconds.</p>
+                        <p>Your intro video. Your reviews. Your story. Your booking link. The prospect is sold before they call. And because we work with one agent per geographic zone—your investment locks out every competitor in your market from having what you have.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="viz-sequence">
+                <p><strong>The sequence is the system.</strong><br>You cannot Ignite a sphere around a brand that hasn't been defined. You cannot build a Zone around an identity that hasn't been activated. Run all three in order and the compound effect is the product.</p>
+            </div>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── Commission Bleed ── -->
-  <section style="text-align:center; padding:72px 24px 80px; background:#FFFFFF;" class="reveal">
-    <p style="font-size:12px; font-weight:800; color:#FF5414; text-transform:uppercase; letter-spacing:3px; margin-bottom:20px;">The real problem</p>
-    <h2 style="font-size:clamp(22px,4.5vw,36px); font-weight:900; color:#1A1019; line-height:1.15; margin:0 auto 16px; letter-spacing:-0.025em; max-width:620px;">You're giving away your commission <span class="vg">before you even cash the check.</span></h2>
-    <p style="font-size:15px; color:#8A7E85; max-width:500px; margin:0 auto 44px; line-height:1.65;">Zillow, Realtor.com, third-party lead gen — they don't just cost a monthly fee. They take 25–40% of your commission on every deal they "bring" you. For a stranger who doesn't trust you yet.</p>
-
-    <div class="viz-spend-row" style="max-width:560px; margin:0 auto; display:flex; flex-direction:column; gap:16px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:18px 24px; border-radius:14px; border:1.5px solid #F0E8E4; background:#FFFAF7;">
-        <div style="text-align:left;"><p style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:2px;">Zillow Flex</p><p style="font-size:12px; color:#A89A95;">$10K commission → you keep $6,500</p></div>
-        <div style="background:rgba(255,84,20,0.05); padding:6px 14px; border-radius:100px; font-size:13px; font-weight:700; color:#FF5414; white-space:nowrap; flex-shrink:0; margin-left:16px;">25–35% referral fee</div>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:18px 24px; border-radius:14px; border:1.5px solid #F0E8E4; background:#FFFAF7;">
-        <div style="text-align:left;"><p style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:2px;">Realtor.com</p><p style="font-size:12px; color:#A89A95;">$10K commission → you keep $6,000</p></div>
-        <div style="background:rgba(255,84,20,0.05); padding:6px 14px; border-radius:100px; font-size:13px; font-weight:700; color:#FF5414; white-space:nowrap; flex-shrink:0; margin-left:16px;">25–40% referral fee</div>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:18px 24px; border-radius:14px; border:1.5px solid #F0E8E4; background:#FFFAF7;">
-        <div style="text-align:left;"><p style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:2px;">Third-party lead gen</p><p style="font-size:12px; color:#A89A95;">Cold leads that close at 2%</p></div>
-        <div style="background:rgba(255,84,20,0.05); padding:6px 14px; border-radius:100px; font-size:13px; font-weight:700; color:#FF5414; white-space:nowrap; flex-shrink:0; margin-left:16px;">$500–2,000/mo + fees</div>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; padding:18px 24px; border-radius:14px; border:2px solid rgba(102,18,196,0.16); background:rgba(102,18,196,0.024);">
-        <div style="text-align:left;"><p style="font-size:15px; font-weight:700; color:#6612C4; margin-bottom:2px;">The Viz Method</p><p style="font-size:12px; color:#8B4FC7;">$10K commission → you keep $10K</p></div>
-        <div style="background:rgba(102,18,196,0.05); padding:6px 14px; border-radius:100px; font-size:13px; font-weight:700; color:#6612C4; white-space:nowrap; flex-shrink:0; margin-left:16px;">0% referral fee</div>
-      </div>
-    </div>
-    <p style="font-size:14px; font-weight:600; color:#1A1019; margin-top:32px;">Warm referrals cost you nothing. You keep every dollar.</p>
-  </section>
-
-  <!-- ── Transformation ── -->
-  <section style="padding:80px 24px; max-width:900px; margin:0 auto;" class="reveal">
-    <div style="text-align:center; margin-bottom:44px;">
-      <p style="font-size:12px; font-weight:800; color:#6612C4; text-transform:uppercase; letter-spacing:3px; margin-bottom:20px;">The transformation</p>
-      <h2 style="font-size:clamp(22px,4.5vw,36px); font-weight:900; color:#1A1019; line-height:1.15; margin:0 auto 12px; letter-spacing:-0.025em; max-width:580px;">You're a real person. <span class="vg">We make sure you look like one.</span></h2>
-      <p style="font-size:15px; color:#8A7E85; max-width:460px; margin:0 auto; line-height:1.65;">Templates make every agent look the same. The Viz Method makes you look like you — so when someone lands on your page, they feel like they already know you.</p>
-    </div>
-
-    <div class="viz-tf-row" style="display:flex; gap:24px; justify-content:center;">
-      <!-- Before -->
-      <div class="viz-tf-card" style="flex:1; max-width:380px; border-radius:20px; overflow:hidden; border:1.5px solid #F0E8E4; background:#FFF;">
-        <div style="padding:20px 24px 16px; border-bottom:1px solid #F0E8E4;">
-          <span style="font-size:11px; font-weight:800; color:#FF5414; text-transform:uppercase; letter-spacing:2px;">Before</span>
+    <section class="compounds">
+        <div class="compounds-inner">
+            <h2>Year one is the floor. <span class="gradient">Not the ceiling.</span></h2>
+            <p>Every client you close through the VIZ Method becomes another referral source. The network grows. The cost per deal drops. The leads get warmer every quarter.</p>
+            
+            <div class="compound-table">
+                <div class="compound-row header">
+                    <div class="compound-cell">Year</div>
+                    <div class="compound-cell">Referral Deals</div>
+                    <div class="compound-cell">Added Revenue</div>
+                    <div class="compound-cell">Cost Per Deal</div>
+                </div>
+                <div class="compound-row">
+                    <div class="compound-cell year">Year 1</div>
+                    <div class="compound-cell">4–5</div>
+                    <div class="compound-cell highlight">+$40K–$50K</div>
+                    <div class="compound-cell">~$3,500</div>
+                </div>
+                <div class="compound-row">
+                    <div class="compound-cell year">Year 2</div>
+                    <div class="compound-cell">7–9</div>
+                    <div class="compound-cell highlight">+$70K–$90K</div>
+                    <div class="compound-cell">~$2,300</div>
+                </div>
+                <div class="compound-row">
+                    <div class="compound-cell year">Year 3</div>
+                    <div class="compound-cell">10–14</div>
+                    <div class="compound-cell highlight">+$100K–$140K</div>
+                    <div class="compound-cell">~$1,500</div>
+                </div>
+                <div class="compound-row">
+                    <div class="compound-cell year">Year 5</div>
+                    <div class="compound-cell">18–25</div>
+                    <div class="compound-cell highlight">+$180K–$250K</div>
+                    <div class="compound-cell">~$800</div>
+                </div>
+            </div>
         </div>
-        <div style="padding:28px 24px 32px;">
-          <div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
-            <div style="width:48px; height:48px; border-radius:50%; background:#E8E0DC; flex-shrink:0;"></div>
-            <div><div style="width:120px; height:10px; border-radius:4px; background:#E8E0DC; margin-bottom:6px;"></div><div style="width:80px; height:8px; border-radius:4px; background:#F0E8E4;"></div></div>
-          </div>
-          <div style="width:100%; height:120px; border-radius:12px; background:linear-gradient(135deg,#F0E8E4,#E8E0DC); margin-bottom:16px; display:flex; align-items:center; justify-content:center;">
-            <span style="font-size:32px; opacity:0.3;">🏠</span>
-          </div>
-          <div style="width:100%; height:8px; border-radius:4px; background:#F0E8E4; margin-bottom:8px;"></div>
-          <div style="width:70%; height:8px; border-radius:4px; background:#F0E8E4; margin-bottom:20px;"></div>
-          <div style="display:flex; gap:8px;">
-            <span style="font-size:10px; color:#C4BAB5; background:#F5F0ED; padding:4px 10px; border-radius:100px; font-weight:500;">Just Listed ✨</span>
-            <span style="font-size:10px; color:#C4BAB5; background:#F5F0ED; padding:4px 10px; border-radius:100px; font-weight:500;">Dream Home 🏡</span>
-            <span style="font-size:10px; color:#C4BAB5; background:#F5F0ED; padding:4px 10px; border-radius:100px; font-weight:500;">#RealEstate</span>
-          </div>
-          <div style="margin-top:24px; padding:14px 16px; border-radius:10px; background:#FFF5F2; border:1px solid rgba(255,84,20,0.09);">
-            <p style="font-size:13px; font-weight:600; color:#FF5414; margin-bottom:4px;">Looks like every other agent</p>
-            <p style="font-size:11px; color:#D4503A; line-height:1.5;">Stock photos. Template captions. No personality. No reason to choose you over anyone else.</p>
-          </div>
+    </section>
+
+    <section class="whats-included">
+        <div class="included-inner">
+            <div class="included-header">
+                <h2>What we build. What we run. <span class="gradient">What you keep.</span></h2>
+            </div>
+            
+            <div class="included-grid">
+                <div class="included-item">
+                    <div class="included-icon">🔗</div>
+                    <h3>Referral Page</h3>
+                    <p>One link that does the selling for you. Video, reviews, proof, booking—all in one place.</p>
+                </div>
+                <div class="included-item">
+                    <div class="included-icon">🎬</div>
+                    <h3>Intro Video</h3>
+                    <p>Scripted, directed, and edited. The 90-second video that makes strangers feel like they know you.</p>
+                </div>
+                <div class="included-item">
+                    <div class="included-icon">✨</div>
+                    <h3>Brand Identity</h3>
+                    <p>Positioning, voice, visual kit, and Canva templates. Your brand—locked and loaded.</p>
+                </div>
+                <div class="included-item">
+                    <div class="included-icon">📍</div>
+                    <h3>Google Presence</h3>
+                    <p>Optimized Business Profile, review strategy, and local search visibility.</p>
+                </div>
+                <div class="included-item">
+                    <div class="included-icon">📱</div>
+                    <h3>Content System</h3>
+                    <p>Real posts. Real content. Not templates, not stock. Built around your voice.</p>
+                </div>
+                <div class="included-item">
+                    <div class="included-icon">🔥</div>
+                    <h3>Top 100 Activation</h3>
+                    <p>Your sphere mapped, sequenced, and reactivated. Warm leads, not cold calls.</p>
+                </div>
+            </div>
+            
+            <p class="included-note"><strong>One content day per quarter. One voice note per week.</strong> We run everything else.</p>
         </div>
-      </div>
+    </section>
 
-      <!-- Arrow -->
-      <div class="viz-tf-arrow" style="display:flex; align-items:center; flex-shrink:0;">
-        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" style="opacity:0.3;"><path d="M6 16h18M18 10l6 6-6 6" stroke="#1A1019" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
+    <section class="pricing" id="pricing">
+        <div class="pricing-inner">
+            <div class="pricing-header">
+                <h2>Two ways in.</h2>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <span class="pricing-badge">Build It Yourself</span>
+                    <h3>Visibility Install</h3>
+                    <div class="pricing-price">$3,500 one-time</div>
+                    <p class="pricing-desc">The complete VIZ Method foundation installed in 14–21 days. Every asset built. Every system set up. Handed to you to run.</p>
+                    <ul class="pricing-list">
+                        <li>Deep Discovery and Identity Lock</li>
+                        <li>Intro Video scripted, directed, edited</li>
+                        <li>Brand Kit + Canva templates</li>
+                        <li>Profile and proof foundation</li>
+                        <li>Top 100 Activation Map + 90-day sequence</li>
+                        <li>Referral Page built and live</li>
+                        <li>Google Business Profile optimized</li>
+                    </ul>
+                    <p class="pricing-best">Best for agents who want the system built and will run it themselves.</p>
+                    <a href="#" class="pricing-cta">Check Zone Availability</a>
+                </div>
 
-      <!-- After -->
-      <div class="viz-tf-card" style="flex:1; max-width:380px; border-radius:20px; overflow:hidden; border:2px solid rgba(102,18,196,0.13); background:#FFF; box-shadow:0 8px 32px rgba(102,18,196,0.03);">
-        <div style="padding:20px 24px 16px; border-bottom:1px solid rgba(102,18,196,0.08);">
-          <span style="font-size:11px; font-weight:800; color:#6612C4; text-transform:uppercase; letter-spacing:2px;">After — The Viz Method</span>
+                <div class="pricing-card featured">
+                    <span class="pricing-badge">Done For You</span>
+                    <h3>Visibility Concierge</h3>
+                    <div class="pricing-price">$3,000 setup + $1,750/month</div>
+                    <p class="pricing-desc">Everything in the Install—plus we run the full VIZ Method for you, every month. 6-month minimum. Pay in full: $12,000 (saves $1,500).</p>
+                    <ul class="pricing-list">
+                        <li>Everything in Visibility Install</li>
+                        <li>8 real feed posts/month (not templates)</li>
+                        <li>Weekly Top 100 outreach with scripts</li>
+                        <li>Referral Page updated monthly</li>
+                        <li>Google profile maintained weekly</li>
+                        <li>Monthly scorecard and strategy call</li>
+                        <li>Quarterly content shoot</li>
+                        <li>Biannual sphere activation plan</li>
+                    </ul>
+                    <p class="pricing-best">Best for producing agents who want to hand it off completely.</p>
+                    <a href="#" class="pricing-cta">Check Zone Availability</a>
+                </div>
+            </div>
+            
+            <p class="pricing-zone">🔒 One agent per zone. Your market, yours alone.</p>
         </div>
-        <div style="padding:28px 24px 32px;">
-          <div style="display:flex; align-items:center; gap:14px; margin-bottom:20px;">
-            <div style="width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg,#FF5414,#C42070,#6612C4); flex-shrink:0; display:flex; align-items:center; justify-content:center;"><span style="font-size:20px;">👩🏽</span></div>
-            <div><div style="font-size:14px; font-weight:700; color:#1A1019;">Sarah Martinez</div><div style="font-size:11px; color:#8A7E85; font-weight:500;">Your neighborhood expert in Midtown</div></div>
-          </div>
-          <div style="width:100%; height:120px; border-radius:12px; background:linear-gradient(135deg,rgba(102,18,196,0.08),rgba(255,84,20,0.07)); margin-bottom:16px; display:flex; align-items:center; justify-content:center; gap:6px;">
-            <span style="font-size:14px; font-weight:600; color:#6612C4;">▶</span>
-            <span style="font-size:13px; font-weight:600; color:#6612C4;">Watch My Story — 90s</span>
-          </div>
-          <div style="display:flex; gap:6px; margin-bottom:16px;">
-            <span style="font-size:14px; color:#FFAA00;">★</span><span style="font-size:14px; color:#FFAA00;">★</span><span style="font-size:14px; color:#FFAA00;">★</span><span style="font-size:14px; color:#FFAA00;">★</span><span style="font-size:14px; color:#FFAA00;">★</span>
-            <span style="font-size:12px; color:#8A7E85; font-weight:500; margin-left:4px;">127 reviews</span>
-          </div>
-          <div style="padding:10px 16px; border-radius:10px; background:rgba(102,18,196,0.03); border:1px solid rgba(102,18,196,0.08); margin-bottom:16px;">
-            <p style="font-size:12px; color:#8A7E85; line-height:1.5; font-style:italic;">"Sarah made us feel like family from day one. We've sent three friends to her already."</p>
-          </div>
-          <div style="width:100%; padding:12px 0; border-radius:100px; background:linear-gradient(135deg,#FF5414,#C42070,#6612C4); text-align:center; font-size:13px; font-weight:700; color:#FFF;">Book a Call With Sarah</div>
-          <div style="margin-top:20px; padding:14px 16px; border-radius:10px; background:rgba(102,18,196,0.024); border:1px solid rgba(102,18,196,0.07);">
-            <p style="font-size:13px; font-weight:600; color:#6612C4; margin-bottom:4px;">Looks like a real person</p>
-            <p style="font-size:11px; color:#8B4FC7; line-height:1.5;">Video intro. Real reviews. Real story. They feel like they know you before you ever pick up the phone.</p>
-          </div>
+    </section>
+
+    <section class="stats">
+        <div class="stats-inner">
+            <div class="stat-item">
+                <div class="stat-number gradient">92.8%</div>
+                <div class="stat-text">Referrals close.<br>Cold leads? 2%.</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number gradient">81%</div>
+                <div class="stat-text">of sellers hire the first agent they talk to.</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number gradient">66%</div>
+                <div class="stat-text">find that agent through a referral.</div>
+            </div>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── The Math ── -->
-  <section style="text-align:center; padding:72px 24px 24px; background:#FFFFFF;" class="reveal">
-    <p style="font-size:12px; font-weight:800; color:#6612C4; text-transform:uppercase; letter-spacing:3px; margin-bottom:36px;">Do the math</p>
-    <div class="viz-math" style="display:flex; justify-content:center; align-items:baseline; gap:28px; flex-wrap:wrap; max-width:620px; margin:0 auto;">
-      <div style="text-align:center;"><p class="vg viz-math-n" style="font-size:52px; font-weight:900; line-height:1; letter-spacing:-0.03em;">25</p><p style="font-size:11px; color:#8A7E85; font-weight:500; margin-top:8px;">deals closed</p></div>
-      <p style="font-size:24px; color:#D4CCC8; font-weight:300;">×</p>
-      <div style="text-align:center;"><p class="vg viz-math-n" style="font-size:52px; font-weight:900; line-height:1; letter-spacing:-0.03em;">88%</p><p style="font-size:11px; color:#8A7E85; font-weight:500; margin-top:8px;">would refer you</p></div>
-      <p style="font-size:24px; color:#D4CCC8; font-weight:300;">=</p>
-      <div style="text-align:center;"><p class="vg viz-math-n" style="font-size:52px; font-weight:900; line-height:1; letter-spacing:-0.03em;">22</p><p style="font-size:11px; color:#8A7E85; font-weight:500; margin-top:8px; max-width:90px;">families ready to send business</p></div>
-    </div>
-    <div style="max-width:420px; margin:36px auto 0;">
-      <p style="font-size:17px; font-weight:700; color:#1A1019; margin-bottom:6px;">Most of those 22 never follow through.</p>
-      <p style="font-size:15px; color:#8A7E85; line-height:1.6;">Not because they don't want to. Because there's nothing worth sending.</p>
-    </div>
-  </section>
+    <section class="final-cta">
+        <h2>The referrals are yours. You just need a system that captures them.</h2>
+        <p>Your past clients want to send you business. The VIZ Method gives them a reason—and a way—to do it.</p>
+        <p class="zone-note">One agent per zone. If your zone is open today, it may not be tomorrow.</p>
+        <a href="#" class="cta-btn">See If Your Zone Is Open</a>
+        <span class="cta-note">Takes 2 minutes. No commitment. We'll tell you if your zone is available and whether you're a fit.</span>
+    </section>
 
-  <!-- ── Compounding ── -->
-  <section style="text-align:center; padding:64px 24px 80px; background:#FFFFFF; max-width:740px; margin:0 auto;" class="reveal">
-    <p style="font-size:12px; font-weight:800; color:#6612C4; text-transform:uppercase; letter-spacing:3px; margin-bottom:20px;">It compounds</p>
-    <h2 style="font-size:clamp(20px,3.5vw,30px); font-weight:800; color:#1A1019; line-height:1.3; margin-bottom:12px; letter-spacing:-0.02em;">Year one is the floor. <span class="vg">Not the ceiling.</span></h2>
-    <p style="font-size:14px; color:#8A7E85; margin-bottom:36px; line-height:1.6;">Every client you close becomes another referral source. The network grows. The cost per deal drops. The leads get warmer.</p>
-    <div class="viz-yrs" style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px; max-width:640px; margin:0 auto;">
-      <div class="viz-yr" style="padding:24px 16px; background:#FFFAF7; border-radius:16px; border:1.5px solid #F0E8E4; text-align:center;">
-        <p style="font-size:11px; font-weight:700; color:#6612C4; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;">Year 1</p>
-        <p class="vg" style="font-size:28px; font-weight:900; line-height:1; letter-spacing:-0.02em; margin-bottom:4px;">4–5</p>
-        <p style="font-size:11px; color:#8A7E85; font-weight:500; margin-bottom:10px;">extra closings</p>
-        <p style="font-size:16px; font-weight:800; color:#1A1019; margin-bottom:2px;">$40–50K</p>
-        <p style="font-size:11px; color:#A89A95;">25 sources</p>
-      </div>
-      <div class="viz-yr" style="padding:24px 16px; background:#FFFAF7; border-radius:16px; border:1.5px solid #F0E8E4; text-align:center;">
-        <p style="font-size:11px; font-weight:700; color:#6612C4; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;">Year 2</p>
-        <p class="vg" style="font-size:28px; font-weight:900; line-height:1; letter-spacing:-0.02em; margin-bottom:4px;">8–12</p>
-        <p style="font-size:11px; color:#8A7E85; font-weight:500; margin-bottom:10px;">extra closings</p>
-        <p style="font-size:16px; font-weight:800; color:#1A1019; margin-bottom:2px;">$80–120K</p>
-        <p style="font-size:11px; color:#A89A95;">50+ sources</p>
-      </div>
-      <div class="viz-yr" style="padding:24px 16px; background:#FFFAF7; border-radius:16px; border:1.5px solid #F0E8E4; text-align:center;">
-        <p style="font-size:11px; font-weight:700; color:#6612C4; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;">Year 3</p>
-        <p class="vg" style="font-size:28px; font-weight:900; line-height:1; letter-spacing:-0.02em; margin-bottom:4px;">14–20</p>
-        <p style="font-size:11px; color:#8A7E85; font-weight:500; margin-bottom:10px;">extra closings</p>
-        <p style="font-size:16px; font-weight:800; color:#1A1019; margin-bottom:2px;">$140–200K</p>
-        <p style="font-size:11px; color:#A89A95;">90+ sources</p>
-      </div>
-      <div class="viz-yr" style="padding:24px 16px; background:#FFFAF7; border-radius:16px; border:1.5px solid rgba(102,18,196,0.2); text-align:center;">
-        <p style="font-size:11px; font-weight:700; color:#6612C4; text-transform:uppercase; letter-spacing:1.5px; margin-bottom:12px;">Year 5</p>
-        <p class="vg" style="font-size:28px; font-weight:900; line-height:1; letter-spacing:-0.02em; margin-bottom:4px;">25–35</p>
-        <p style="font-size:11px; color:#8A7E85; font-weight:500; margin-bottom:10px;">extra closings</p>
-        <p style="font-size:16px; font-weight:800; color:#1A1019; margin-bottom:2px;">$250–350K</p>
-        <p style="font-size:11px; color:#A89A95;">150+ sources</p>
-      </div>
-    </div>
-    <p style="font-size:13px; color:#A89A95; margin-top:20px; font-weight:500; font-style:italic;">Based on $10K avg. commission · 25 deals/yr baseline · NAR referral data</p>
-  </section>
+    <footer>
+        <a href="#" class="logo">Vizibee</a>
+        <p>© 2024 Vizibee · <a href="mailto:esperanza@vizibee.co">esperanza@vizibee.co</a> · Michigan, USA</p>
+    </footer>
 
-  <!-- ── What's In It ── -->
-  <section style="text-align:center; padding:80px 24px 80px; max-width:640px; margin:0 auto;" class="reveal">
-    <p style="font-size:12px; font-weight:800; color:#6612C4; text-transform:uppercase; letter-spacing:3px; margin-bottom:20px;">What's in the Viz Method</p>
-    <h2 style="font-size:clamp(24px,4.5vw,38px); font-weight:900; color:#1A1019; line-height:1.15; margin-bottom:48px; letter-spacing:-0.025em;">We build it. We run it.<br><span class="vg">You close.</span></h2>
-    <div class="viz-pillars" style="display:grid; grid-template-columns:1fr 1fr; gap:32px 56px; text-align:left; max-width:540px; margin:0 auto;">
-      <div><p class="viz-pillar-t" style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:5px;">🔗 Referral Page</p><p style="font-size:13px; color:#8A7E85; line-height:1.6;">One link your past clients text. Video, reviews, proof, booking — not a template.</p></div>
-      <div><p class="viz-pillar-t" style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:5px;">🎬 Intro Video</p><p style="font-size:13px; color:#8A7E85; line-height:1.6;">60–90 seconds. Scripted. Sounds like you, not like an ad.</p></div>
-      <div><p class="viz-pillar-t" style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:5px;">🎨 Brand Identity</p><p style="font-size:13px; color:#8A7E85; line-height:1.6;">Positioning, voice, and a Human Brand Map. Not a Canva logo.</p></div>
-      <div><p class="viz-pillar-t" style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:5px;">📍 Google Presence</p><p style="font-size:13px; color:#8A7E85; line-height:1.6;">Profile optimized. Weekly posts. Review system installed.</p></div>
-      <div><p class="viz-pillar-t" style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:5px;">📸 Content System</p><p style="font-size:13px; color:#8A7E85; line-height:1.6;">Quarterly shoots. 8 posts/mo. Real content, not stock photos.</p></div>
-      <div><p class="viz-pillar-t" style="font-size:15px; font-weight:700; color:#1A1019; margin-bottom:5px;">📋 Top 100 Activation</p><p style="font-size:13px; color:#8A7E85; line-height:1.6;">12-month cadence. Monthly outreach lists. Scripts included.</p></div>
-    </div>
-    <p style="font-size:14px; color:#A89A95; margin-top:44px; font-weight:500;">One content day per quarter. One voice note per week. We handle everything else.</p>
-  </section>
-
-  <!-- ── Stats ── -->
-  <section style="padding:72px 24px 0; text-align:center; background:#FFFFFF;" class="reveal">
-    <div class="viz-stats" style="display:flex; justify-content:center; gap:64px; flex-wrap:wrap; max-width:740px; margin:0 auto;">
-      <div style="text-align:center;"><p class="vg" style="font-size:48px; font-weight:900; line-height:1; letter-spacing:-0.03em;">92.8%</p><p style="font-size:13px; color:#8A7E85; font-weight:500; margin-top:10px; line-height:1.5;">Referrals close.<br>Cold leads? 2%.</p></div>
-      <div style="text-align:center;"><p class="vg" style="font-size:48px; font-weight:900; line-height:1; letter-spacing:-0.03em;">81%</p><p style="font-size:13px; color:#8A7E85; font-weight:500; margin-top:10px; line-height:1.5;">of sellers hire the<br>first agent they talk to.</p></div>
-      <div style="text-align:center;"><p class="vg" style="font-size:48px; font-weight:900; line-height:1; letter-spacing:-0.03em;">66%</p><p style="font-size:13px; color:#8A7E85; font-weight:500; margin-top:10px; line-height:1.5;">find that agent<br>through a referral.</p></div>
-    </div>
-  </section>
-
-  <!-- ── CTA ── -->
-  <section style="text-align:center; padding:88px 24px 104px; max-width:560px; margin:0 auto; background:#FFFFFF;" class="reveal">
-    <h2 style="font-size:clamp(22px,4vw,32px); font-weight:800; color:#1A1019; line-height:1.35; letter-spacing:-0.02em; margin-bottom:12px;">Stop giving away your commission.<br>Start closing the referrals <span class="vg">you already earned.</span></h2>
-    <p style="font-size:14px; color:#8A7E85; margin-bottom:36px;">One agent per zone. Your competitors can't have it.</p>
-    <a href="#" class="viz-cta-btn">See If Your Zone Is Open</a>
-  </section>
-
-  <script>
-    // Toggle logic
-    const btns = document.querySelectorAll('.viz-tbtn');
-    const colWithout = document.getElementById('col-without');
-    const colWith = document.getElementById('col-with');
-    const colDivider = document.getElementById('col-divider');
-
-    btns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const view = btn.dataset.view;
-        btns.forEach(b => { b.classList.remove('active'); b.classList.add('inactive'); });
-        btn.classList.remove('inactive'); btn.classList.add('active');
-
-        colWithout.style.display = (view === 'both' || view === 'without') ? '' : 'none';
-        colWith.style.display = (view === 'both' || view === 'with') ? '' : 'none';
-        colDivider.style.display = view === 'both' ? '' : 'none';
-      });
-    });
-
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  </script>
 </body>
 </html>
